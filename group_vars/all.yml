@@ -338,6 +338,8 @@ packages_dev_macos:
   - podman
   - podman-compose
   - shfmt
+  # Homebrew core stopped shipping Terraform after the license change, so it comes from HashiCorp's tap.
+  - hashicorp/tap/terraform
 
 # Linux app → Mac equivalent where the name differs:
 #   Ptyxis → iterm2, Vicinae/Emoji Copy/Caffeine/espanso → raycast,
