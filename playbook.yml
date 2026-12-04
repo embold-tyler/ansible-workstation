@@ -112,3 +112,4 @@
           - "   if you want Alt/Win swapped (by default Win = Cmd, Alt = Option)."
           - "8. Open Tailscale from the menu bar and sign in to join the tailnet."
           - "9. If FileVault was reported off above, turn it on in System Settings > Privacy & Security."
+          - "10. Open Karabiner-Elements once and approve its driver and Input Monitoring."

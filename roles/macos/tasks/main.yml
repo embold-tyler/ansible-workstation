@@ -161,6 +161,64 @@
   changed_when: true
   failed_when: false
 
+# Same value the screenshot toolbar's Options menu writes.
+- name: Ensure the Screenshots folder exists
+  ansible.builtin.file:
+    path: "{{ user_home }}/Pictures/Screenshots"
+    state: directory
+    mode: '0755'
+
+- name: Save screenshots to ~/Pictures/Screenshots
+  community.general.osx_defaults:
+    domain: com.apple.screencapture
+    key: location
+    type: string
+    value: "~/Pictures/Screenshots"
+
+# --- Karabiner-Elements ---------------------------------------------------
+# PC keyboard habits: Home/End, Print Screen, Super alone opens Raycast.
+# Merged by rule description so Karabiner's own settings and rules added in
+# its UI survive.
+- name: Ensure the Karabiner rules directory exists
+  ansible.builtin.file:
+    path: "{{ user_home }}/.config/karabiner/assets/complex_modifications"
+    state: directory
+    mode: '0755'
+
+- name: Install the PC keyboard rules for Karabiner
+  ansible.builtin.copy:
+    src: karabiner-pc-keys.json
+    dest: "{{ user_home }}/.config/karabiner/assets/complex_modifications/pc-keys.json"
+    mode: '0644'
+
+- name: Enable the PC keyboard rules in Karabiner
+  ansible.builtin.script:
+    cmd: >-
+      karabiner-merge.py
+      {{ user_home }}/.config/karabiner/assets/complex_modifications/pc-keys.json
+      {{ user_home }}/.config/karabiner/karabiner.json
+    executable: python3
+  register: karabiner_merge
+  changed_when: "'changed' in karabiner_merge.stdout"
+
+# --- Default apps for URL schemes ---------------------------------------
+- name: Read current URL scheme handlers
+  ansible.builtin.command: "{{ homebrew_prefix }}/bin/duti -d {{ item.scheme }}"
+  loop: "{{ macos_url_handlers }}"
+  loop_control:
+    label: "{{ item.scheme }}"
+  register: url_handlers_current
+  changed_when: false
+  failed_when: false
+
+- name: Set URL scheme handlers
+  ansible.builtin.command: "{{ homebrew_prefix }}/bin/duti -s {{ item.item.bundle_id }} {{ item.item.scheme }}"
+  loop: "{{ url_handlers_current.results }}"
+  loop_control:
+    label: "{{ item.item.scheme }} -> {{ item.item.bundle_id }}"
+  when: item.stdout | trim != item.item.bundle_id
+  changed_when: true
+
 # --- iTerm2 -------------------------------------------------------------
 - name: Ensure the iTerm2 dynamic profiles directory exists
   ansible.builtin.file:

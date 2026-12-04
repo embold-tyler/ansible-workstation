@@ -64,6 +64,21 @@ Ctrl+Super on a PC keyboard (Win maps to Cmd). Spotlight's Cmd+Space is turned
 off so Raycast can take it. macOS has no shortcut for moving a window to another
 workspace; drag it instead.
 
+Screenshots save to `~/Pictures/Screenshots`. `ssh://` links open in iTerm2 and
+`ftp://`, `ftps://` and `sftp://` in Cyberduck (set with `duti`, see
+`macos_url_handlers`).
+
+### Karabiner-Elements
+
+`roles/macos/files/karabiner-pc-keys.json` holds the PC keyboard rules: Home/End
+move within the line (Ctrl+A/E in terminals), Print Screen opens the screenshot
+toolbar, and tapping Super alone opens Raycast. The play copies the file into
+Karabiner's assets and merges its rules into the selected profile by
+description, so rules added in Karabiner's UI are kept. A rule deleted from the
+file stays in Karabiner until you remove it there.
+
+Karabiner needs its driver and Input Monitoring approved once, by hand.
+
 ### Raycast
 
 Raycast keeps its settings in its own database, so these are manual:
