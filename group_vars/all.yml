@@ -307,6 +307,7 @@ packages_base_macos:
   - chezmoi
   - direnv
   - dockutil
+  - duti
   - eza
   - fastfetch
   - fd
@@ -361,6 +362,7 @@ macos_casks:
   - herd
   - imageoptim
   - iterm2
+  - karabiner-elements
   - libreoffice
   - lm-studio
   - podman-desktop
@@ -399,6 +401,13 @@ macos_symbolic_hotkeys:
   - { id: 79, enabled: true,  parameters: [65535, 123, 9699328] }
   - { id: 81, enabled: true,  parameters: [65535, 124, 9699328] }
   - { id: 64, enabled: false, parameters: [32, 49, 1048576] }
+
+# Default app per URL scheme (set with duti).
+macos_url_handlers:
+  - { scheme: ssh,  bundle_id: com.googlecode.iterm2 }
+  - { scheme: ftp,  bundle_id: ch.sudo.cyberduck }
+  - { scheme: ftps, bundle_id: ch.sudo.cyberduck }
+  - { scheme: sftp, bundle_id: ch.sudo.cyberduck }
 
 # Ptyxis was 10.5pt on GNOME; macOS points render smaller.
 iterm_font: "FiraCodeNFM-Reg 13"
