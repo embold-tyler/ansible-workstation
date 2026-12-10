@@ -72,7 +72,7 @@ Screenshots save to `~/Pictures/Screenshots`. `ssh://` links open in iTerm2 and
 
 `roles/macos/files/karabiner-pc-keys.json` holds the PC keyboard rules: Home/End
 move within the line (Ctrl+A/E in terminals), Print Screen opens the screenshot
-toolbar, and tapping Super alone opens Raycast. The play copies the file into
+toolbar, Ctrl+Super+L locks the screen, and tapping Super alone opens Raycast. The play copies the file into
 Karabiner's assets and merges its rules into the selected profile by
 description, so rules added in Karabiner's UI are kept. A rule deleted from the
 file stays in Karabiner until you remove it there.

@@ -298,6 +298,32 @@
       ]
     },
     {
+      "description": "Ctrl+Super+L: lock the screen (Ctrl+Cmd+Q)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "l",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "command"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "q",
+              "modifiers": [
+                "control",
+                "command"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "description": "Super (Cmd) tapped alone: open Raycast (Cmd+Space)",
       "manipulators": [
         {
