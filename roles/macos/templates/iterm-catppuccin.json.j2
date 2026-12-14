@@ -14,10 +14,18 @@
   'Color Space': 'sRGB'})] -%}
 {%- endfor -%}
 {%- endfor -%}
+{#- Special exceptions only apply with a non-ASCII font set; it reuses the main font. -#}
+{%- set emoji_entries = [] -%}
+{%- for r in iterm_emoji_ranges %}{% set _ = emoji_entries.append({'start': r[0], 'count': r[1], 'fontName': iterm_emoji_font}) %}{% endfor -%}
 {%- set profile = {
   'Name': 'Catppuccin',
   'Guid': iterm_profile_guid,
   'Normal Font': iterm_font,
+  'Use Non-ASCII Font': true,
+  'Non Ascii Font': iterm_font,
+  'ASCII Anti Aliased': true,
+  'Non-ASCII Anti Aliased': true,
+  'Special Font Config': {'entries': emoji_entries, 'version': 2} | to_json,
   'Columns': 125,
   'Rows': 38,
   'Use Separate Colors for Light and Dark Mode': true,

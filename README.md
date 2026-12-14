@@ -68,6 +68,11 @@ Screenshots save to `~/Pictures/Screenshots`. `ssh://` links open in iTerm2 and
 `ftp://`, `ftps://` and `sftp://` in Cyberduck (set with `duti`, see
 `macos_url_handlers`).
 
+iTerm2 draws emoji with Noto Color Emoji (`iterm_emoji_ranges`), which needs
+GPU rendering off; the GPU renderer turns non-Apple emoji into silhouettes. The
+profile is a dynamic profile with `Rewritable: false`: if iTerm2 offers to "Mark
+as Rewritable", cancel, or it rewrites the file down to a few keys.
+
 ### Karabiner-Elements
 
 `roles/macos/files/karabiner-pc-keys.json` holds the PC keyboard rules: Home/End

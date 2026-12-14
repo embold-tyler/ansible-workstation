@@ -356,6 +356,7 @@ macos_casks:
   - cyberduck
   - firefox
   - font-fira-code-nerd-font
+  - font-noto-color-emoji
   - gimp
   - google-chrome
   - handbrake-app
@@ -412,3 +413,11 @@ macos_url_handlers:
 # Ptyxis was 10.5pt on GNOME; macOS points render smaller.
 iterm_font: "FiraCodeNFM-Reg 13"
 iterm_profile_guid: "045D4175-6D70-4506-8729-48EC8A1F77AB"
+
+# Noto's flatter emoji read better at terminal size than Apple's. Ranges are
+# (first code point, count): misc symbols/dingbats, flag letters, the rest.
+iterm_emoji_font: "Noto Color Emoji"
+iterm_emoji_ranges:
+  - [0x2600, 448]
+  - [0x1F1E6, 26]
+  - [0x1F300, 2048]
