@@ -64,9 +64,9 @@ Ctrl+Super on a PC keyboard (Win maps to Cmd). Spotlight's Cmd+Space is turned
 off so Raycast can take it. macOS has no shortcut for moving a window to another
 workspace; drag it instead.
 
-Screenshots save to `~/Pictures/Screenshots`. `ssh://` links open in iTerm2 and
-`ftp://`, `ftps://` and `sftp://` in Cyberduck (set with `duti`, see
-`macos_url_handlers`).
+Screenshots save to `~/Pictures/Screenshots` with window shadows disabled.
+`ssh://` links open in iTerm2 and `ftp://`, `ftps://` and `sftp://` in Cyberduck
+(set with `duti`, see `macos_url_handlers`).
 
 iTerm2 draws emoji with Noto Color Emoji (`iterm_emoji_ranges`), which needs
 GPU rendering off; the GPU renderer turns non-Apple emoji into silhouettes. The
