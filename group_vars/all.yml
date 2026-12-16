@@ -331,6 +331,7 @@ packages_base_macos:
 # No php/composer: Herd ships both. No nss-tools: that was for lerd's CA.
 packages_dev_macos:
   - cloudflared
+  - doctl
   - fnm
   - gh
   - go
